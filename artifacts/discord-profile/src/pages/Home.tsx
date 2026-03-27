@@ -1,8 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 const AVATAR_URL = "/avatar.jpg";
-
-const TRACK_ID = "2cEnKRR4dYBB2VA1mjlb1z";
+const MUSIC_SRC = "/nevada.mp3";
+const TRACK_NAME = "Nevada";
 
 const NAV_BUTTONS = [
   { label: "Csint", link: "https://discord.gg/Z7vnbJRhV3" },
@@ -74,29 +74,115 @@ function Snow() {
 }
 
 function MusicPlayer() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [needsClick, setNeedsClick] = useState(false);
+  const bars = 28;
+
+  const tryPlay = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {
+      await audio.play();
+      setPlaying(true);
+      setNeedsClick(false);
+    } catch {
+      setNeedsClick(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    tryPlay();
+    const onInteract = () => { tryPlay(); document.removeEventListener("click", onInteract); };
+    document.addEventListener("click", onInteract);
+    return () => document.removeEventListener("click", onInteract);
+  }, [tryPlay]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const onTime = () => setProgress(audio.duration ? audio.currentTime / audio.duration : 0);
+    const onLoaded = () => setDuration(audio.duration);
+    audio.addEventListener("timeupdate", onTime);
+    audio.addEventListener("loadedmetadata", onLoaded);
+    audio.addEventListener("ended", () => { audio.currentTime = 0; audio.play(); });
+    return () => {
+      audio.removeEventListener("timeupdate", onTime);
+      audio.removeEventListener("loadedmetadata", onLoaded);
+    };
+  }, []);
+
+  const togglePlay = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (playing) { audio.pause(); setPlaying(false); }
+    else { await audio.play(); setPlaying(true); setNeedsClick(false); }
+  };
+
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
   return (
-    <div
-      style={{
-        position: "fixed",
-        bottom: "16px",
-        left: "50%",
-        transform: "translateX(-50%)",
-        zIndex: 50,
-        width: "min(340px, calc(100vw - 32px))",
-        borderRadius: "10px",
-        overflow: "hidden",
-        border: "1px solid rgba(255,255,255,0.06)",
-        boxShadow: "0 4px 24px rgba(0,0,0,0.7)",
-      }}
-    >
-      <iframe
-        src={`https://open.spotify.com/embed/track/${TRACK_ID}?utm_source=generator&theme=0&autoplay=1`}
-        width="100%"
-        height="80"
-        frameBorder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        style={{ display: "block" }}
-      />
+    <div style={{
+      position: "fixed", bottom: "16px", left: "50%", transform: "translateX(-50%)",
+      zIndex: 50, width: "min(320px, calc(100vw - 32px))",
+      background: "rgba(10,10,14,0.92)", backdropFilter: "blur(12px)",
+      borderRadius: "12px", border: "1px solid rgba(255,255,255,0.07)",
+      boxShadow: "0 4px 32px rgba(0,0,0,0.8)", padding: "12px 14px",
+      display: "flex", flexDirection: "column", gap: "8px",
+    }}>
+      <audio ref={audioRef} src={MUSIC_SRC} preload="auto" loop />
+
+      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <button onClick={togglePlay} style={{
+          width: "32px", height: "32px", borderRadius: "50%", border: "none",
+          background: "rgba(88,101,242,0.85)", cursor: "pointer", flexShrink: 0,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          color: "#fff", transition: "background 0.15s",
+        }}>
+          {playing ? (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+              <rect x="1" y="1" width="3.5" height="10" rx="1"/><rect x="7.5" y="1" width="3.5" height="10" rx="1"/>
+            </svg>
+          ) : (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+              <path d="M2 1.5l9 4.5-9 4.5z"/>
+            </svg>
+          )}
+        </button>
+
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: "12px", fontWeight: "600", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            {TRACK_NAME}
+          </div>
+          {needsClick && (
+            <div style={{ fontSize: "9.5px", color: "rgba(255,255,255,0.4)", marginTop: "1px" }}>
+              click anywhere to unmute
+            </div>
+          )}
+        </div>
+
+        <div style={{ display: "flex", alignItems: "flex-end", gap: "2px", height: "22px", flexShrink: 0 }}>
+          {Array.from({ length: bars }).map((_, i) => {
+            const base = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.7));
+            const h = playing ? `${4 + base * 18}px` : "4px";
+            return (
+              <div key={i} style={{
+                width: "2px", height: h, borderRadius: "1px",
+                background: i / bars < progress ? "#5865F2" : "rgba(255,255,255,0.15)",
+                transition: playing ? "height 0.4s ease" : "none",
+                animationDelay: `${i * 40}ms`,
+              }} />
+            );
+          })}
+        </div>
+      </div>
+
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "9px", color: "rgba(255,255,255,0.3)" }}>
+        <span>{fmt(duration * progress)}</span>
+        <span>{duration ? fmt(duration) : "--:--"}</span>
+      </div>
     </div>
   );
 }
