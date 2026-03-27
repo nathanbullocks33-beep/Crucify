@@ -74,31 +74,23 @@ function Snow() {
   return <canvas ref={canvasRef} style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }} />;
 }
 
-function CornerPlayer() {
+function HiddenPlayer() {
   return (
-    <div
+    <iframe
+      src={`https://open.spotify.com/embed/playlist/${PLAYLIST_ID}?utm_source=generator&theme=0&autoplay=1`}
+      width="1"
+      height="1"
+      frameBorder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       style={{
         position: "fixed",
-        bottom: "16px",
-        right: "16px",
-        zIndex: 50,
-        width: "220px",
+        bottom: 0,
+        right: 0,
+        opacity: 0,
+        pointerEvents: "none",
+        border: "none",
       }}
-    >
-      {/* Non-interactive wrapper */}
-      <div style={{ position: "relative", borderRadius: "12px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)", boxShadow: "0 4px 20px rgba(0,0,0,0.8)" }}>
-        <iframe
-          src={`https://open.spotify.com/embed/playlist/${PLAYLIST_ID}?utm_source=generator&theme=0&autoplay=1`}
-          width="220"
-          height="80"
-          frameBorder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          style={{ display: "block", background: "#000" }}
-        />
-        {/* Block all interaction */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 10, cursor: "default" }} />
-      </div>
-    </div>
+    />
   );
 }
 
@@ -326,8 +318,8 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ── CORNER PLAYLIST PLAYER ── */}
-      <CornerPlayer />
+      {/* Hidden autoplay player — no visible UI */}
+      <HiddenPlayer />
     </div>
   );
 }
