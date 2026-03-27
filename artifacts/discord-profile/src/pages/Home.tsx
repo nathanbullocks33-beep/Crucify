@@ -162,7 +162,7 @@ export default function Home() {
         ))}
       </nav>
 
-      {/* ── PROFILE CARD (horizontal / slick) ── */}
+      {/* ── DISCORD EMBED STYLE CARD ── */}
       <div
         style={{
           flex: 1,
@@ -177,142 +177,73 @@ export default function Home() {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "0",
-            background: "#080808",
-            border: "1px solid rgba(255,255,255,0.07)",
-            borderRadius: "14px",
+            borderRadius: "4px",
             overflow: "hidden",
+            maxWidth: "380px",
             width: "100%",
-            maxWidth: "480px",
-            boxShadow: "0 8px 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(88,101,242,0.08)",
+            boxShadow: "0 4px 24px rgba(0,0,0,0.6)",
           }}
         >
-          {/* Avatar panel */}
-          <div
-            style={{
-              padding: "24px 20px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-              background: "rgba(88,101,242,0.04)",
-              borderRight: "1px solid rgba(255,255,255,0.05)",
-            }}
-          >
-            <div style={{ position: "relative" }}>
-              <div
-                style={{
-                  width: "64px",
-                  height: "64px",
-                  borderRadius: "50%",
-                  padding: "2px",
-                  background: "linear-gradient(135deg, #5865F2, #7289DA)",
-                  boxShadow: "0 0 16px rgba(88,101,242,0.35)",
-                }}
-              >
-                <img
-                  src={AVATAR_URL}
-                  alt="Crucify"
-                  style={{
-                    width: "60px",
-                    height: "60px",
-                    borderRadius: "50%",
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "https://cdn.discordapp.com/embed/avatars/0.png";
-                  }}
-                />
-              </div>
-              {/* Online dot */}
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: "1px",
-                  right: "1px",
-                  width: "13px",
-                  height: "13px",
-                  borderRadius: "50%",
-                  background: "#23a55a",
-                  border: "2px solid #080808",
-                  boxShadow: "0 0 6px rgba(35,165,90,0.7)",
-                }}
-                className="status-pulse"
-              />
-            </div>
-          </div>
+          {/* Left accent border */}
+          <div style={{ width: "4px", background: "#5865F2", flexShrink: 0 }} />
 
-          {/* Info panel */}
+          {/* Embed body */}
           <div
             style={{
-              flex: 1,
-              padding: "18px 20px",
+              background: "#2b2d31",
+              padding: "12px 16px 12px 12px",
               display: "flex",
-              flexDirection: "column",
-              gap: "6px",
+              gap: "12px",
+              alignItems: "flex-start",
+              flex: 1,
               minWidth: 0,
             }}
           >
-            {/* Name row */}
-            <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-              <span
+            {/* Text content */}
+            <div style={{ flex: 1, minWidth: 0 }}>
+              {/* Title */}
+              <div
                 style={{
-                  fontSize: "17px",
-                  fontWeight: "800",
-                  color: "#fff",
-                  letterSpacing: "-0.3px",
-                  textShadow: "0 0 12px rgba(88,101,242,0.3)",
+                  fontSize: "14px",
+                  fontWeight: "600",
+                  color: "#00aff4",
+                  marginBottom: "4px",
+                  cursor: "default",
+                  lineHeight: "1.3",
                 }}
               >
-                Crucify
-              </span>
-              <span
+                Crucify — Discord Profile
+              </div>
+
+              {/* Description */}
+              <div
                 style={{
-                  fontSize: "11px",
-                  color: "rgba(255,255,255,0.28)",
-                  fontStyle: "italic",
+                  fontSize: "13px",
+                  color: "#dbdee1",
+                  lineHeight: "1.5",
                   fontWeight: "400",
                 }}
               >
-                slaughterbrokeniggas
-              </span>
+                Calm lil profile overview for Dada Crucify
+              </div>
             </div>
 
-            {/* Discord tag */}
-            <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-              <span style={{ color: "#5865F2", opacity: 0.8 }}>
-                <DiscordIcon size={11} />
-              </span>
-              <span style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.35)", fontWeight: "500" }}>
-                Discord Profile
-              </span>
-            </div>
-
-            {/* Divider */}
-            <div style={{ height: "1px", background: "rgba(255,255,255,0.05)", margin: "2px 0" }} />
-
-            {/* Badges */}
-            <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
-              {["Nitro", "Early Supporter", "Hypesquad"].map((badge) => (
-                <span
-                  key={badge}
-                  style={{
-                    fontSize: "9px",
-                    padding: "2px 7px",
-                    borderRadius: "4px",
-                    background: "rgba(88,101,242,0.1)",
-                    border: "1px solid rgba(88,101,242,0.18)",
-                    color: "#8fa3ff",
-                    fontWeight: "600",
-                    letterSpacing: "0.2px",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {badge}
-                </span>
-              ))}
+            {/* Thumbnail */}
+            <div style={{ flexShrink: 0 }}>
+              <img
+                src={AVATAR_URL}
+                alt="Crucify"
+                style={{
+                  width: "72px",
+                  height: "72px",
+                  borderRadius: "4px",
+                  objectFit: "cover",
+                  display: "block",
+                }}
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "https://cdn.discordapp.com/embed/avatars/0.png";
+                }}
+              />
             </div>
           </div>
         </div>
