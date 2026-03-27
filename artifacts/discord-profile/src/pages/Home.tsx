@@ -95,14 +95,11 @@ function Snow() {
   );
 }
 
-/* Corner music widget — auto-advances through songs in order */
+/* Corner music widget — autoplays, no interaction, auto-advances in order */
 function CornerPlayer() {
   const [songIdx, setSongIdx] = useState(0);
-  const [minimized, setMinimized] = useState(false);
-
   const song = SONGS[songIdx];
 
-  /* Auto-advance after each song's duration */
   useEffect(() => {
     const timer = setTimeout(() => {
       setSongIdx((i) => (i + 1) % SONGS.length);
@@ -114,8 +111,8 @@ function CornerPlayer() {
     <div
       style={{
         position: "fixed",
-        bottom: "16px",
-        right: "16px",
+        bottom: "14px",
+        right: "14px",
         zIndex: 50,
         display: "flex",
         flexDirection: "column",
@@ -123,86 +120,56 @@ function CornerPlayer() {
         gap: "4px",
       }}
     >
-      {/* Song label pill */}
-      {!minimized && (
+      {/* Tiny label */}
+      <div
+        style={{
+          background: "rgba(0,0,0,0.8)",
+          border: "1px solid rgba(88,101,242,0.2)",
+          borderRadius: "6px",
+          padding: "3px 8px",
+          fontSize: "9px",
+          color: "rgba(255,255,255,0.4)",
+          backdropFilter: "blur(10px)",
+          display: "flex",
+          alignItems: "center",
+          gap: "5px",
+          letterSpacing: "0.2px",
+        }}
+      >
+        <span style={{ color: "#5865F2", fontSize: "7px" }}>●</span>
+        {song.title}
+        <span style={{ color: "rgba(255,255,255,0.2)" }}>{songIdx + 1}/{SONGS.length}</span>
+      </div>
+
+      {/* iframe with blocking overlay so user can't interact */}
+      <div
+        style={{
+          position: "relative",
+          width: "220px",
+          borderRadius: "10px",
+          overflow: "hidden",
+          border: "1px solid rgba(88,101,242,0.18)",
+          boxShadow: "0 4px 20px rgba(0,0,0,0.7)",
+        }}
+      >
+        <iframe
+          key={song.spotifyId}
+          src={`https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0&autoplay=1`}
+          width="220"
+          height="80"
+          frameBorder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          style={{ display: "block", background: "#000" }}
+        />
+        {/* Transparent click-blocker overlay */}
         <div
           style={{
-            background: "rgba(0,0,0,0.85)",
-            border: "1px solid rgba(88,101,242,0.25)",
-            borderRadius: "8px",
-            padding: "4px 10px",
-            fontSize: "10px",
-            color: "rgba(255,255,255,0.5)",
-            backdropFilter: "blur(10px)",
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
+            position: "absolute",
+            inset: 0,
+            zIndex: 10,
+            cursor: "default",
           }}
-        >
-          <span style={{ color: "#5865F2", fontSize: "8px" }}>●</span>
-          <span>{song.title}</span>
-          <span style={{ color: "rgba(255,255,255,0.25)" }}>
-            {songIdx + 1}/{SONGS.length}
-          </span>
-        </div>
-      )}
-
-      {/* Embed + collapse toggle */}
-      <div style={{ display: "flex", alignItems: "flex-end", gap: "6px" }}>
-        {!minimized && (
-          <div
-            style={{
-              width: "240px",
-              borderRadius: "10px",
-              overflow: "hidden",
-              border: "1px solid rgba(88,101,242,0.2)",
-              boxShadow: "0 4px 24px rgba(0,0,0,0.7)",
-            }}
-          >
-            <iframe
-              key={song.spotifyId}
-              src={`https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`}
-              width="240"
-              height="80"
-              frameBorder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              style={{ display: "block", background: "#000" }}
-            />
-          </div>
-        )}
-
-        {/* Toggle button */}
-        <button
-          onClick={() => setMinimized((m) => !m)}
-          title={minimized ? "Show player" : "Hide player"}
-          style={{
-            width: "26px",
-            height: "26px",
-            borderRadius: "50%",
-            border: "1px solid rgba(88,101,242,0.3)",
-            background: "rgba(0,0,0,0.85)",
-            color: "rgba(255,255,255,0.5)",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "11px",
-            backdropFilter: "blur(10px)",
-            flexShrink: 0,
-            transition: "all 0.15s",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.color = "#fff";
-            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(88,101,242,0.6)";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.5)";
-            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(88,101,242,0.3)";
-          }}
-        >
-          {minimized ? "♪" : "×"}
-        </button>
+        />
       </div>
     </div>
   );
@@ -291,37 +258,37 @@ export default function Home() {
       >
         <div
           style={{
-            background: "linear-gradient(160deg, #080808 0%, #050505 100%)",
-            border: "1px solid rgba(88,101,242,0.18)",
-            borderRadius: "22px",
-            padding: "38px 40px 34px",
+            background: "linear-gradient(160deg, #070707 0%, #040404 100%)",
+            border: "1px solid rgba(88,101,242,0.15)",
+            borderRadius: "16px",
+            padding: "22px 28px 18px",
             width: "100%",
-            maxWidth: "390px",
+            maxWidth: "300px",
             textAlign: "center",
             backdropFilter: "blur(30px)",
             boxShadow:
-              "0 0 60px rgba(88,101,242,0.08), 0 24px 80px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.03)",
+              "0 0 40px rgba(88,101,242,0.06), 0 16px 60px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.025)",
           }}
         >
           {/* Avatar */}
-          <div style={{ position: "relative", display: "inline-block", marginBottom: "22px" }}>
+          <div style={{ position: "relative", display: "inline-block", marginBottom: "12px" }}>
             <div
               style={{
-                width: "118px",
-                height: "118px",
+                width: "76px",
+                height: "76px",
                 borderRadius: "50%",
-                padding: "3px",
+                padding: "2px",
                 background: "linear-gradient(135deg, #5865F2 0%, #7289DA 50%, #3a4bc4 100%)",
                 display: "inline-block",
-                boxShadow: "0 0 30px rgba(88,101,242,0.3)",
+                boxShadow: "0 0 18px rgba(88,101,242,0.28)",
               }}
             >
               <img
                 src="https://media.discordapp.net/attachments/1481491303920566436/1485474722304229557/IMG_2420.jpg?ex=69c745a4&is=69c5f424&hm=0e5bb19e88706bb3f4b7cf749801db9865843956678e36811c614b1315b0025d&=&format=webp&width=578&height=605"
                 alt="Crucify"
                 style={{
-                  width: "112px",
-                  height: "112px",
+                  width: "72px",
+                  height: "72px",
                   borderRadius: "50%",
                   objectFit: "cover",
                   display: "block",
@@ -335,14 +302,14 @@ export default function Home() {
             <div
               style={{
                 position: "absolute",
-                bottom: "5px",
-                right: "5px",
-                width: "20px",
-                height: "20px",
+                bottom: "2px",
+                right: "2px",
+                width: "14px",
+                height: "14px",
                 borderRadius: "50%",
                 background: "#23a55a",
-                border: "3px solid #050505",
-                boxShadow: "0 0 8px rgba(35,165,90,0.6)",
+                border: "2px solid #040404",
+                boxShadow: "0 0 6px rgba(35,165,90,0.6)",
               }}
               className="status-pulse"
             />
@@ -351,21 +318,21 @@ export default function Home() {
           {/* Name */}
           <h1
             style={{
-              fontSize: "23px",
+              fontSize: "17px",
               fontWeight: "800",
               color: "#ffffff",
-              marginBottom: "4px",
-              letterSpacing: "-0.4px",
-              textShadow: "0 0 24px rgba(88,101,242,0.35)",
+              marginBottom: "2px",
+              letterSpacing: "-0.3px",
+              textShadow: "0 0 16px rgba(88,101,242,0.3)",
             }}
           >
             Crucify
           </h1>
           <p
             style={{
-              fontSize: "12.5px",
-              color: "rgba(255,255,255,0.3)",
-              marginBottom: "22px",
+              fontSize: "11px",
+              color: "rgba(255,255,255,0.28)",
+              marginBottom: "14px",
               fontStyle: "italic",
             }}
           >
@@ -377,8 +344,8 @@ export default function Home() {
             style={{
               height: "1px",
               background:
-                "linear-gradient(90deg, transparent, rgba(88,101,242,0.4), transparent)",
-              marginBottom: "20px",
+                "linear-gradient(90deg, transparent, rgba(88,101,242,0.35), transparent)",
+              marginBottom: "12px",
             }}
           />
 
@@ -387,21 +354,21 @@ export default function Home() {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: "7px",
-              background: "rgba(88,101,242,0.08)",
-              border: "1px solid rgba(88,101,242,0.2)",
+              gap: "5px",
+              background: "rgba(88,101,242,0.07)",
+              border: "1px solid rgba(88,101,242,0.18)",
               borderRadius: "20px",
-              padding: "5px 14px",
-              marginBottom: "18px",
+              padding: "3px 10px",
+              marginBottom: "12px",
             }}
           >
             <span style={{ color: "#7289DA" }}>
-              <DiscordIcon size={14} />
+              <DiscordIcon size={11} />
             </span>
             <span
               style={{
-                fontSize: "12px",
-                color: "rgba(255,255,255,0.45)",
+                fontSize: "10px",
+                color: "rgba(255,255,255,0.38)",
                 fontWeight: "500",
               }}
             >
@@ -413,7 +380,7 @@ export default function Home() {
           <div
             style={{
               display: "flex",
-              gap: "7px",
+              gap: "5px",
               justifyContent: "center",
               flexWrap: "wrap",
             }}
@@ -422,14 +389,14 @@ export default function Home() {
               <span
                 key={badge}
                 style={{
-                  fontSize: "10.5px",
-                  padding: "3px 11px",
+                  fontSize: "9.5px",
+                  padding: "2px 8px",
                   borderRadius: "20px",
-                  background: "rgba(88,101,242,0.1)",
-                  border: "1px solid rgba(88,101,242,0.22)",
+                  background: "rgba(88,101,242,0.09)",
+                  border: "1px solid rgba(88,101,242,0.18)",
                   color: "#8fa3ff",
                   fontWeight: "600",
-                  letterSpacing: "0.2px",
+                  letterSpacing: "0.15px",
                 }}
               >
                 {badge}
