@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, useCallback } from "react";
 const AVATAR_URL = "/avatar.jpg";
 const MUSIC_SRC = "/nevada.mp3";
 const TRACK_NAME = "Nevada";
+const TRACK_ARTIST = "YoungBoy Never Broke Again";
+const COVER_ART = "/nevada-cover.png";
 
 const NAV_BUTTONS = [
   { label: "Csint", link: "https://discord.gg/Z7vnbJRhV3" },
@@ -135,48 +137,70 @@ function MusicPlayer() {
       <audio ref={audioRef} src={MUSIC_SRC} preload="auto" loop />
 
       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div style={{ position: "relative", flexShrink: 0 }}>
+          <img src={COVER_ART} alt="cover" style={{
+            width: "44px", height: "44px", borderRadius: "6px", objectFit: "cover",
+            display: "block", boxShadow: "0 2px 10px rgba(0,0,0,0.6)",
+          }} />
+          {playing && (
+            <div style={{
+              position: "absolute", inset: 0, borderRadius: "6px",
+              background: "rgba(0,0,0,0.25)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+            }}>
+              <div style={{ display: "flex", alignItems: "flex-end", gap: "2px", height: "16px" }}>
+                {[1, 0.5, 0.8, 0.4, 0.9].map((h, i) => (
+                  <div key={i} style={{
+                    width: "2px", borderRadius: "1px", background: "#fff",
+                    height: `${h * 14}px`,
+                    animation: "bounce 0.8s ease-in-out infinite alternate",
+                    animationDelay: `${i * 120}ms`,
+                  }} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: "12px", fontWeight: "700", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            {TRACK_NAME}
+          </div>
+          <div style={{ fontSize: "10px", color: "rgba(255,255,255,0.45)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginTop: "1px" }}>
+            {needsClick ? "click anywhere to play" : TRACK_ARTIST}
+          </div>
+        </div>
+
         <button onClick={togglePlay} style={{
-          width: "32px", height: "32px", borderRadius: "50%", border: "none",
+          width: "30px", height: "30px", borderRadius: "50%", border: "none",
           background: "rgba(88,101,242,0.85)", cursor: "pointer", flexShrink: 0,
           display: "flex", alignItems: "center", justifyContent: "center",
           color: "#fff", transition: "background 0.15s",
         }}>
           {playing ? (
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
               <rect x="1" y="1" width="3.5" height="10" rx="1"/><rect x="7.5" y="1" width="3.5" height="10" rx="1"/>
             </svg>
           ) : (
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
               <path d="M2 1.5l9 4.5-9 4.5z"/>
             </svg>
           )}
         </button>
+      </div>
 
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: "12px", fontWeight: "600", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-            {TRACK_NAME}
-          </div>
-          {needsClick && (
-            <div style={{ fontSize: "9.5px", color: "rgba(255,255,255,0.4)", marginTop: "1px" }}>
-              click anywhere to unmute
-            </div>
-          )}
-        </div>
-
-        <div style={{ display: "flex", alignItems: "flex-end", gap: "2px", height: "22px", flexShrink: 0 }}>
-          {Array.from({ length: bars }).map((_, i) => {
-            const base = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.7));
-            const h = playing ? `${4 + base * 18}px` : "4px";
-            return (
-              <div key={i} style={{
-                width: "2px", height: h, borderRadius: "1px",
-                background: i / bars < progress ? "#5865F2" : "rgba(255,255,255,0.15)",
-                transition: playing ? "height 0.4s ease" : "none",
-                animationDelay: `${i * 40}ms`,
-              }} />
-            );
-          })}
-        </div>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: "2px", height: "20px" }}>
+        {Array.from({ length: bars }).map((_, i) => {
+          const base = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.7));
+          const h = playing ? `${4 + base * 16}px` : "3px";
+          return (
+            <div key={i} style={{
+              flex: 1, height: h, borderRadius: "1px",
+              background: i / bars < progress ? "#5865F2" : "rgba(255,255,255,0.12)",
+              transition: playing ? "height 0.5s ease" : "none",
+            }} />
+          );
+        })}
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: "9px", color: "rgba(255,255,255,0.3)" }}>
