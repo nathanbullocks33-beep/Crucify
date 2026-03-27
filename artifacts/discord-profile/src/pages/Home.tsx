@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const AVATAR_URL =
-  "https://media.discordapp.net/attachments/1481491303920566436/1485474722304229557/IMG_2420.jpg?ex=69c745a4&is=69c5f424&hm=0e5bb19e88706bb3f4b7cf749801db9865843956678e36811c614b1315b0025d&=&format=webp&width=578&height=605";
+const AVATAR_URL = "/avatar.jpg";
 
 const TRACK_ID = "2cEnKRR4dYBB2VA1mjlb1z";
 
