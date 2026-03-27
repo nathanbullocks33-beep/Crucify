@@ -1,4 +1,4 @@
-FROM node:20-alpine AS builder
+FROM node:20 AS builder
 
 RUN npm install -g pnpm@10
 
@@ -23,7 +23,7 @@ ENV NODE_ENV=production
 
 RUN pnpm --filter @workspace/discord-profile run build
 
-FROM node:20-alpine AS runner
+FROM node:20 AS runner
 
 RUN npm install -g serve
 
