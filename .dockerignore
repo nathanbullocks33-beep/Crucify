@@ -1,0 +1,15 @@
+.git
+.gitignore
+node_modules
+attached_assets
+scripts
+artifacts/api-server
+artifacts/mockup-sandbox
+artifacts/discord-profile/dist
+artifacts/discord-profile/node_modules
+lib/api-client-react/node_modules
+lib/api-spec/node_modules
+lib/api-zod/node_modules
+lib/db
+*.md
+.local

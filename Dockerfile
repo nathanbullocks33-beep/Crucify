@@ -23,14 +23,11 @@ ENV NODE_ENV=production
 
 RUN pnpm --filter @workspace/discord-profile run build
 
-FROM node:20 AS runner
+FROM nginx:alpine AS runner
 
-RUN npm install -g serve
-
-WORKDIR /app
-
-COPY --from=builder /app/artifacts/discord-profile/dist/public ./dist
+COPY --from=builder /app/artifacts/discord-profile/dist/public /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 3000
 
-CMD ["serve", "-s", "dist", "-l", "3000"]
+CMD ["nginx", "-g", "daemon off;"]
