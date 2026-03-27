@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const AVATAR_URL =
   "https://media.discordapp.net/attachments/1481491303920566436/1485474722304229557/IMG_2420.jpg?ex=69c745a4&is=69c5f424&hm=0e5bb19e88706bb3f4b7cf749801db9865843956678e36811c614b1315b0025d&=&format=webp&width=578&height=605";
@@ -75,61 +75,30 @@ function Snow() {
 }
 
 function MusicPlayer() {
-  const [playing, setPlaying] = useState(false);
-
-  const start = () => setPlaying(true);
-
   return (
-    <>
-      {/* Mount iframe fresh only after click — this is the only way browsers allow autoplay */}
-      {playing && (
-        <iframe
-          src={`https://open.spotify.com/embed/track/${TRACK_ID}?utm_source=generator&theme=0&autoplay=1`}
-          width="1"
-          height="1"
-          frameBorder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          style={{
-            position: "fixed",
-            bottom: 0,
-            right: 0,
-            opacity: 0,
-            pointerEvents: "none",
-            border: "none",
-          }}
-        />
-      )}
-
-      {/* Small play button — click starts music and hides itself */}
-      {!playing && (
-        <button
-          onClick={start}
-          style={{
-            position: "fixed",
-            bottom: "20px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            zIndex: 100,
-            background: "rgba(10,10,10,0.85)",
-            border: "1px solid rgba(88,101,242,0.3)",
-            borderRadius: "20px",
-            padding: "7px 16px",
-            display: "flex",
-            alignItems: "center",
-            gap: "7px",
-            backdropFilter: "blur(8px)",
-            cursor: "pointer",
-            animation: "music-fade 0.6s ease",
-            outline: "none",
-          }}
-        >
-          <span style={{ fontSize: "13px", color: "#8fa3ff" }}>▶</span>
-          <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.55)", fontWeight: "500", letterSpacing: "0.3px" }}>
-            play music
-          </span>
-        </button>
-      )}
-    </>
+    <div
+      style={{
+        position: "fixed",
+        bottom: "16px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        zIndex: 50,
+        width: "min(340px, calc(100vw - 32px))",
+        borderRadius: "10px",
+        overflow: "hidden",
+        border: "1px solid rgba(255,255,255,0.06)",
+        boxShadow: "0 4px 24px rgba(0,0,0,0.7)",
+      }}
+    >
+      <iframe
+        src={`https://open.spotify.com/embed/track/${TRACK_ID}?utm_source=generator&theme=0&autoplay=1`}
+        width="100%"
+        height="80"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        style={{ display: "block" }}
+      />
+    </div>
   );
 }
 
