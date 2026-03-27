@@ -1,0 +1,183 @@
+2026-03-27T06:55:14.321335832Z [inf]  
+2026-03-27T06:55:14.758806873Z [inf]  [35m[Region: us-west1][0m
+2026-03-27T06:55:14.774971844Z [inf]  [35m=========================
+2026-03-27T06:55:14.775005975Z [inf]  Using Detected Dockerfile
+2026-03-27T06:55:14.775010518Z [inf]  =========================
+2026-03-27T06:55:14.775013870Z [inf]  [0m
+2026-03-27T06:55:14.775025362Z [inf]  context: w15r-inSJ
+2026-03-27T06:55:14.909476748Z [inf]  [internal] load build definition from Dockerfile
+2026-03-27T06:55:14.909524395Z [inf]  [internal] load build definition from Dockerfile
+2026-03-27T06:55:14.909541870Z [inf]  [internal] load build definition from Dockerfile
+2026-03-27T06:55:14.909557265Z [inf]  [internal] load build definition from Dockerfile
+2026-03-27T06:55:14.918229547Z [inf]  [internal] load build definition from Dockerfile
+2026-03-27T06:55:14.920212318Z [inf]  [internal] load metadata for docker.io/library/node:20-alpine
+2026-03-27T06:55:15.189422716Z [inf]  [internal] load metadata for docker.io/library/node:20-alpine
+2026-03-27T06:55:15.189672904Z [inf]  [internal] load .dockerignore
+2026-03-27T06:55:15.189685370Z [inf]  [internal] load .dockerignore
+2026-03-27T06:55:15.189695894Z [inf]  [internal] load .dockerignore
+2026-03-27T06:55:15.190064910Z [inf]  [internal] load .dockerignore
+2026-03-27T06:55:15.197312726Z [inf]  [internal] load .dockerignore
+2026-03-27T06:55:15.200752131Z [inf]  [builder  5/13] COPY lib/api-client-react/package.json ./lib/api-client-react/package.json
+2026-03-27T06:55:15.200771200Z [inf]  [builder  4/13] COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
+2026-03-27T06:55:15.200779025Z [inf]  [internal] load build context
+2026-03-27T06:55:15.200785730Z [inf]  [builder  3/13] WORKDIR /app
+2026-03-27T06:55:15.200794367Z [inf]  [builder  2/13] RUN npm install -g pnpm@10
+2026-03-27T06:55:15.200800241Z [inf]  [runner 3/4] WORKDIR /app
+2026-03-27T06:55:15.200805925Z [inf]  [runner 2/4] RUN npm install -g serve
+2026-03-27T06:55:15.200811305Z [inf]  [builder  1/13] FROM docker.io/library/node:20-alpine@sha256:f598378b5240225e6beab68fa9f356db1fb8efe55173e6d4d8153113bb8f333c
+2026-03-27T06:55:15.201042420Z [inf]  [runner 4/4] COPY --from=builder /app/artifacts/discord-profile/dist/public ./dist
+2026-03-27T06:55:15.201084093Z [inf]  [builder 13/13] RUN pnpm --filter @workspace/discord-profile run build
+2026-03-27T06:55:15.201094231Z [inf]  [builder 12/13] COPY tsconfig.base.json ./
+2026-03-27T06:55:15.201106216Z [inf]  [builder 11/13] COPY artifacts/discord-profile ./artifacts/discord-profile
+2026-03-27T06:55:15.201114787Z [inf]  [builder 10/13] COPY lib ./lib
+2026-03-27T06:55:15.201124609Z [inf]  [builder  9/13] RUN pnpm install --frozen-lockfile
+2026-03-27T06:55:15.201134070Z [inf]  [builder  8/13] COPY artifacts/discord-profile/package.json ./artifacts/discord-profile/package.json
+2026-03-27T06:55:15.201146215Z [inf]  [builder  7/13] COPY lib/api-zod/package.json ./lib/api-zod/package.json
+2026-03-27T06:55:15.201152128Z [inf]  [builder  6/13] COPY lib/api-spec/package.json ./lib/api-spec/package.json
+2026-03-27T06:55:15.201164126Z [inf]  [internal] load build context
+2026-03-27T06:55:15.201175054Z [inf]  [builder  1/13] FROM docker.io/library/node:20-alpine@sha256:f598378b5240225e6beab68fa9f356db1fb8efe55173e6d4d8153113bb8f333c
+2026-03-27T06:55:15.206128730Z [inf]  [builder  1/13] FROM docker.io/library/node:20-alpine@sha256:f598378b5240225e6beab68fa9f356db1fb8efe55173e6d4d8153113bb8f333c
+2026-03-27T06:55:15.206359188Z [inf]  [builder  1/13] FROM docker.io/library/node:20-alpine@sha256:f598378b5240225e6beab68fa9f356db1fb8efe55173e6d4d8153113bb8f333c
+2026-03-27T06:55:15.206373291Z [inf]  [internal] load build context
+2026-03-27T06:55:15.206716482Z [inf]  [builder  1/13] FROM docker.io/library/node:20-alpine@sha256:f598378b5240225e6beab68fa9f356db1fb8efe55173e6d4d8153113bb8f333c
+2026-03-27T06:55:15.206860552Z [inf]  [builder  2/13] RUN npm install -g pnpm@10
+2026-03-27T06:55:15.206949704Z [inf]  [runner 2/4] RUN npm install -g serve
+2026-03-27T06:55:15.232481027Z [inf]  [internal] load build context
+2026-03-27T06:55:16.501976659Z [inf]  
+added 1 package in 1s
+
+1 package is looking for funding
+
+2026-03-27T06:55:16.502000384Z [inf]    run `npm fund` for details
+
+2026-03-27T06:55:16.503706846Z [inf]  npm notice
+npm notice New major version of npm available! 10.8.2 -> 11.12.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+npm notice To update run: npm install -g npm@11.12.1
+npm notice
+
+2026-03-27T06:55:16.537352304Z [inf]  [builder  2/13] RUN npm install -g pnpm@10
+2026-03-27T06:55:16.538360723Z [inf]  [builder  3/13] WORKDIR /app
+2026-03-27T06:55:16.555085859Z [inf]  [builder  3/13] WORKDIR /app
+2026-03-27T06:55:16.555936025Z [inf]  [builder  4/13] COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
+2026-03-27T06:55:16.612184813Z [inf]  [builder  4/13] COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
+2026-03-27T06:55:16.613606578Z [inf]  [builder  5/13] COPY lib/api-client-react/package.json ./lib/api-client-react/package.json
+2026-03-27T06:55:16.624937709Z [inf]  [builder  5/13] COPY lib/api-client-react/package.json ./lib/api-client-react/package.json
+2026-03-27T06:55:16.625987656Z [inf]  [builder  6/13] COPY lib/api-spec/package.json ./lib/api-spec/package.json
+2026-03-27T06:55:16.636378696Z [inf]  [builder  6/13] COPY lib/api-spec/package.json ./lib/api-spec/package.json
+2026-03-27T06:55:16.637770363Z [inf]  [builder  7/13] COPY lib/api-zod/package.json ./lib/api-zod/package.json
+2026-03-27T06:55:16.648179538Z [inf]  [builder  7/13] COPY lib/api-zod/package.json ./lib/api-zod/package.json
+2026-03-27T06:55:16.649177130Z [inf]  [builder  8/13] COPY artifacts/discord-profile/package.json ./artifacts/discord-profile/package.json
+2026-03-27T06:55:16.660130474Z [inf]  [builder  8/13] COPY artifacts/discord-profile/package.json ./artifacts/discord-profile/package.json
+2026-03-27T06:55:16.661797738Z [inf]  [builder  9/13] RUN pnpm install --frozen-lockfile
+2026-03-27T06:55:17.150867104Z [inf]  Scope: all 5 workspace projects
+
+2026-03-27T06:55:17.293688682Z [inf]  Lockfile is up to date, resolution step is skipped
+
+2026-03-27T06:55:17.346429279Z [inf]  Progress: resolved 1, reused 0, downloaded 0, added 0
+
+2026-03-27T06:55:17.485523407Z [inf]  
+added 85 packages in 2s
+
+2026-03-27T06:55:17.485540716Z [inf]  
+
+2026-03-27T06:55:17.485544932Z [inf]  26 packages are looking for funding
+
+2026-03-27T06:55:17.485664732Z [inf]    run `npm fund` for details
+
+2026-03-27T06:55:17.487226762Z [inf]  npm notice
+npm notice New major version of npm available! 10.8.2 -> 11.12.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+npm notice To update run: npm install -g npm@11.12.1
+npm notice
+
+2026-03-27T06:55:17.529067174Z [inf]  [runner 2/4] RUN npm install -g serve
+2026-03-27T06:55:17.530316931Z [inf]  [runner 3/4] WORKDIR /app
+2026-03-27T06:55:17.555200677Z [inf]  [runner 3/4] WORKDIR /app
+2026-03-27T06:55:17.64248959Z [inf]  Packages: +355
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+2026-03-27T06:55:18.660776121Z [inf]  Progress: resolved 355, reused 0, downloaded 0, added 0
+
+2026-03-27T06:55:19.684483328Z [inf]  Progress: resolved 355, reused 0, downloaded 347, added 124
+
+2026-03-27T06:55:20.341839825Z [inf]  Progress: resolved 355, reused 0, downloaded 355, added 355, done
+
+2026-03-27T06:55:20.474556753Z [inf]  .../esbuild@0.27.3/node_modules/esbuild postinstall$ node install.js
+
+2026-03-27T06:55:20.546112274Z [inf]  .../esbuild@0.27.3/node_modules/esbuild postinstall: Done
+
+2026-03-27T06:55:20.668662841Z [inf]  
+devDependencies:
++ prettier 3.8.1
++ typescript 5.9.3
+
+
+2026-03-27T06:55:20.673202831Z [inf]  . preinstall$ sh -c 'rm -f package-lock.json yarn.lock; case "$npm_config_user_agent" in pnpm/*) ;; *) echo "Use pnpm instead" >&2; exit 1 ;; esac'
+
+2026-03-27T06:55:20.69206988Z [inf]  . preinstall: Done
+
+2026-03-27T06:55:20.909232264Z [inf]  Done in 4.1s using pnpm v10.33.0
+
+2026-03-27T06:55:21.213636230Z [inf]  [builder  9/13] RUN pnpm install --frozen-lockfile
+2026-03-27T06:55:21.215076590Z [inf]  [builder 10/13] COPY lib ./lib
+2026-03-27T06:55:21.464326859Z [inf]  [builder 10/13] COPY lib ./lib
+2026-03-27T06:55:21.465163357Z [inf]  [builder 11/13] COPY artifacts/discord-profile ./artifacts/discord-profile
+2026-03-27T06:55:21.480157805Z [inf]  [builder 11/13] COPY artifacts/discord-profile ./artifacts/discord-profile
+2026-03-27T06:55:21.481080254Z [inf]  [builder 12/13] COPY tsconfig.base.json ./
+2026-03-27T06:55:21.490672028Z [inf]  [builder 12/13] COPY tsconfig.base.json ./
+2026-03-27T06:55:21.491549862Z [inf]  [builder 13/13] RUN pnpm --filter @workspace/discord-profile run build
+2026-03-27T06:55:21.978482951Z [inf]  
+> @workspace/discord-profile@0.0.0 build /app/artifacts/discord-profile
+> vite build --config vite.config.ts
+
+
+2026-03-27T06:55:22.114628131Z [inf]  /app/node_modules/.pnpm/rollup@4.59.0/node_modules/rollup/dist/native.js:115
+		throw new Error(
+		      ^
+
+Error: Cannot find module @rollup/rollup-linux-x64-musl. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
+    at requireWithFriendlyError (/app/node_modules/.pnpm/rollup@4.59.0/node_modules/rollup/dist/native.js:115:9)
+    at Object.<anonymous> (/app/node_modules/.pnpm/rollup@4.59.0/node_modules/rollup/dist/native.js:124:76)
+    ... 3 lines matching cause stack trace ...
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at cjsLoader (node:internal/modules/esm/translators:298:15)
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:240:7)
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24) {
+  [cause]: Error: Cannot find module '@rollup/rollup-linux-x64-musl'
+  Require stack:
+  - /app/node_modules/.pnpm/rollup@4.59.0/node_modules/rollup/dist/native.js
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+      at Module._load (node:internal/modules/cjs/loader:1038:27)
+      at Module.require (node:internal/modules/cjs/loader:1289:19)
+      at require (node:internal/modules/helpers:182:18)
+      at requireWithFriendlyError (/app/node_modules/.pnpm/rollup@4.59.0/node_modules/rollup/dist/native.js:97:10)
+      at Object.<anonymous> (/app/node_modules/.pnpm/rollup@4.59.0/node_modules/rollup/dist/native.js:124:76)
+      at Module._compile (node:internal/modules/cjs/loader:1521:14)
+      at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+      at Module.load (node:internal/modules/cjs/loader:1266:32)
+      at Module._load (node:internal/modules/cjs/loader:1091:12) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [
+      '/app/node_modules/.pnpm/rollup@4.59.0/node_modules/rollup/dist/native.js'
+    ]
+  }
+}
+
+Node.js v20.20.2
+
+2026-03-27T06:55:22.152975165Z [inf]  /app/artifacts/discord-profile:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/discord-profile@0.0.0 build: `vite build --config vite.config.ts`
+Exit status 1
+
+2026-03-27T06:55:22.176461286Z [err]  [builder 13/13] RUN pnpm --filter @workspace/discord-profile run build
+2026-03-27T06:55:22.190358913Z [err]  Dockerfile:24
+2026-03-27T06:55:22.190402203Z [err]  -------------------
+2026-03-27T06:55:22.190407524Z [err]  22 |     ENV NODE_ENV=production
+2026-03-27T06:55:22.190412883Z [err]  23 |
+2026-03-27T06:55:22.190420679Z [err]  24 | >>> RUN pnpm --filter @workspace/discord-profile run build
+2026-03-27T06:55:22.190428853Z [err]  25 |
+2026-03-27T06:55:22.190433906Z [err]  26 |     FROM node:20-alpine AS runner
+2026-03-27T06:55:22.190439065Z [err]  -------------------
+2026-03-27T06:55:22.190444332Z [err]  ERROR: failed to build: failed to solve: process "/bin/sh -c pnpm --filter @workspace/discord-profile run build" did not complete successfully: exit code: 1
