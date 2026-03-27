@@ -3,21 +3,21 @@ import { useEffect, useRef, useState } from "react";
 const SONGS = [
   {
     id: 1,
-    title: "Sticks & Stones",
-    artist: "NLE Choppa",
+    title: "I Came Thru",
     spotifyId: "2umdwsJRuFHBRw8TCQmYbq",
+    duration: 152,
   },
   {
     id: 2,
-    title: "Murder On My Mind",
-    artist: "YNW Melly",
+    title: "Nevada",
     spotifyId: "2cEnKRR4dYBB2VA1mjlb1z",
+    duration: 183,
   },
   {
     id: 3,
-    title: "Outside",
-    artist: "Polo G",
+    title: "Paper Bag",
     spotifyId: "07kVdrvjxzNaqkKhKEWnqp",
+    duration: 200,
   },
 ];
 
@@ -58,10 +58,10 @@ function Snow() {
       flakes.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        r: Math.random() * 2.5 + 0.3,
+        r: Math.random() * 2.2 + 0.3,
         d: Math.random() * 60,
-        speed: Math.random() * 1.2 + 0.3,
-        opacity: Math.random() * 0.65 + 0.15,
+        speed: Math.random() * 1.1 + 0.25,
+        opacity: Math.random() * 0.6 + 0.12,
       });
     }
 
@@ -76,7 +76,7 @@ function Snow() {
         ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
         ctx.fill();
         f.y += f.speed;
-        f.x += Math.sin(angle + f.d) * 0.4;
+        f.x += Math.sin(angle + f.d) * 0.35;
         if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
         if (f.x > canvas.width) f.x = 0;
         if (f.x < 0) f.x = canvas.width;
@@ -87,42 +87,140 @@ function Snow() {
     return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
   }, []);
 
-  return <canvas ref={canvasRef} style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}
+    />
+  );
+}
+
+/* Corner music widget — auto-advances through songs in order */
+function CornerPlayer() {
+  const [songIdx, setSongIdx] = useState(0);
+  const [minimized, setMinimized] = useState(false);
+
+  const song = SONGS[songIdx];
+
+  /* Auto-advance after each song's duration */
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSongIdx((i) => (i + 1) % SONGS.length);
+    }, song.duration * 1000);
+    return () => clearTimeout(timer);
+  }, [songIdx, song.duration]);
+
+  return (
+    <div
+      style={{
+        position: "fixed",
+        bottom: "16px",
+        right: "16px",
+        zIndex: 50,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-end",
+        gap: "4px",
+      }}
+    >
+      {/* Song label pill */}
+      {!minimized && (
+        <div
+          style={{
+            background: "rgba(0,0,0,0.85)",
+            border: "1px solid rgba(88,101,242,0.25)",
+            borderRadius: "8px",
+            padding: "4px 10px",
+            fontSize: "10px",
+            color: "rgba(255,255,255,0.5)",
+            backdropFilter: "blur(10px)",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+          }}
+        >
+          <span style={{ color: "#5865F2", fontSize: "8px" }}>●</span>
+          <span>{song.title}</span>
+          <span style={{ color: "rgba(255,255,255,0.25)" }}>
+            {songIdx + 1}/{SONGS.length}
+          </span>
+        </div>
+      )}
+
+      {/* Embed + collapse toggle */}
+      <div style={{ display: "flex", alignItems: "flex-end", gap: "6px" }}>
+        {!minimized && (
+          <div
+            style={{
+              width: "240px",
+              borderRadius: "10px",
+              overflow: "hidden",
+              border: "1px solid rgba(88,101,242,0.2)",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.7)",
+            }}
+          >
+            <iframe
+              key={song.spotifyId}
+              src={`https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`}
+              width="240"
+              height="80"
+              frameBorder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              style={{ display: "block", background: "#000" }}
+            />
+          </div>
+        )}
+
+        {/* Toggle button */}
+        <button
+          onClick={() => setMinimized((m) => !m)}
+          title={minimized ? "Show player" : "Hide player"}
+          style={{
+            width: "26px",
+            height: "26px",
+            borderRadius: "50%",
+            border: "1px solid rgba(88,101,242,0.3)",
+            background: "rgba(0,0,0,0.85)",
+            color: "rgba(255,255,255,0.5)",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "11px",
+            backdropFilter: "blur(10px)",
+            flexShrink: 0,
+            transition: "all 0.15s",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.color = "#fff";
+            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(88,101,242,0.6)";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.5)";
+            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(88,101,242,0.3)";
+          }}
+        >
+          {minimized ? "♪" : "×"}
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export default function Home() {
-  const [activeSong, setActiveSong] = useState(0);
-
-  const song = SONGS[activeSong];
-
   return (
     <div
       style={{
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
-        background: "#000000",
+        background: "#000",
         position: "relative",
         overflow: "hidden",
       }}
     >
       <Snow />
-
-      {/* Subtle radial glow in center */}
-      <div
-        style={{
-          position: "fixed",
-          top: "30%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "600px",
-          height: "600px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(88,101,242,0.06) 0%, transparent 70%)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
 
       {/* ── NAV BAR ── */}
       <nav
@@ -148,8 +246,8 @@ export default function Home() {
               gap: "8px",
               padding: "9px 22px",
               borderRadius: "9px",
-              background: "rgba(88,101,242,0.1)",
-              border: "1px solid rgba(88,101,242,0.35)",
+              background: "rgba(88,101,242,0.08)",
+              border: "1px solid rgba(88,101,242,0.3)",
               color: "#c9ccff",
               fontSize: "13px",
               fontWeight: "600",
@@ -160,15 +258,15 @@ export default function Home() {
             }}
             onMouseEnter={(e) => {
               const el = e.currentTarget as HTMLAnchorElement;
-              el.style.background = "rgba(88,101,242,0.22)";
-              el.style.borderColor = "rgba(88,101,242,0.65)";
+              el.style.background = "rgba(88,101,242,0.2)";
+              el.style.borderColor = "rgba(88,101,242,0.6)";
               el.style.transform = "translateY(-2px)";
-              el.style.boxShadow = "0 6px 24px rgba(88,101,242,0.22)";
+              el.style.boxShadow = "0 6px 24px rgba(88,101,242,0.2)";
             }}
             onMouseLeave={(e) => {
               const el = e.currentTarget as HTMLAnchorElement;
-              el.style.background = "rgba(88,101,242,0.1)";
-              el.style.borderColor = "rgba(88,101,242,0.35)";
+              el.style.background = "rgba(88,101,242,0.08)";
+              el.style.borderColor = "rgba(88,101,242,0.3)";
               el.style.transform = "translateY(0)";
               el.style.boxShadow = "none";
             }}
@@ -193,8 +291,8 @@ export default function Home() {
       >
         <div
           style={{
-            background: "linear-gradient(160deg, #0d0d0d 0%, #080808 100%)",
-            border: "1px solid rgba(88,101,242,0.22)",
+            background: "linear-gradient(160deg, #080808 0%, #050505 100%)",
+            border: "1px solid rgba(88,101,242,0.18)",
             borderRadius: "22px",
             padding: "38px 40px 34px",
             width: "100%",
@@ -202,7 +300,7 @@ export default function Home() {
             textAlign: "center",
             backdropFilter: "blur(30px)",
             boxShadow:
-              "0 0 60px rgba(88,101,242,0.1), 0 24px 80px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.04)",
+              "0 0 60px rgba(88,101,242,0.08), 0 24px 80px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.03)",
           }}
         >
           {/* Avatar */}
@@ -215,7 +313,7 @@ export default function Home() {
                 padding: "3px",
                 background: "linear-gradient(135deg, #5865F2 0%, #7289DA 50%, #3a4bc4 100%)",
                 display: "inline-block",
-                boxShadow: "0 0 30px rgba(88,101,242,0.35)",
+                boxShadow: "0 0 30px rgba(88,101,242,0.3)",
               }}
             >
               <img
@@ -229,7 +327,8 @@ export default function Home() {
                   display: "block",
                 }}
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "https://cdn.discordapp.com/embed/avatars/0.png";
+                  (e.target as HTMLImageElement).src =
+                    "https://cdn.discordapp.com/embed/avatars/0.png";
                 }}
               />
             </div>
@@ -242,7 +341,7 @@ export default function Home() {
                 height: "20px",
                 borderRadius: "50%",
                 background: "#23a55a",
-                border: "3px solid #080808",
+                border: "3px solid #050505",
                 boxShadow: "0 0 8px rgba(35,165,90,0.6)",
               }}
               className="status-pulse"
@@ -257,7 +356,7 @@ export default function Home() {
               color: "#ffffff",
               marginBottom: "4px",
               letterSpacing: "-0.4px",
-              textShadow: "0 0 24px rgba(88,101,242,0.45)",
+              textShadow: "0 0 24px rgba(88,101,242,0.35)",
             }}
           >
             Crucify
@@ -265,10 +364,9 @@ export default function Home() {
           <p
             style={{
               fontSize: "12.5px",
-              color: "rgba(255,255,255,0.35)",
+              color: "rgba(255,255,255,0.3)",
               marginBottom: "22px",
               fontStyle: "italic",
-              letterSpacing: "0.2px",
             }}
           >
             slaughterbrokeniggas
@@ -278,7 +376,8 @@ export default function Home() {
           <div
             style={{
               height: "1px",
-              background: "linear-gradient(90deg, transparent, rgba(88,101,242,0.45), transparent)",
+              background:
+                "linear-gradient(90deg, transparent, rgba(88,101,242,0.4), transparent)",
               marginBottom: "20px",
             }}
           />
@@ -289,21 +388,36 @@ export default function Home() {
               display: "inline-flex",
               alignItems: "center",
               gap: "7px",
-              background: "rgba(88,101,242,0.1)",
-              border: "1px solid rgba(88,101,242,0.25)",
+              background: "rgba(88,101,242,0.08)",
+              border: "1px solid rgba(88,101,242,0.2)",
               borderRadius: "20px",
               padding: "5px 14px",
               marginBottom: "18px",
             }}
           >
-            <span style={{ color: "#7289DA" }}><DiscordIcon size={14} /></span>
-            <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.55)", fontWeight: "500" }}>
+            <span style={{ color: "#7289DA" }}>
+              <DiscordIcon size={14} />
+            </span>
+            <span
+              style={{
+                fontSize: "12px",
+                color: "rgba(255,255,255,0.45)",
+                fontWeight: "500",
+              }}
+            >
               Discord Profile
             </span>
           </div>
 
           {/* Badges */}
-          <div style={{ display: "flex", gap: "7px", justifyContent: "center", flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "7px",
+              justifyContent: "center",
+              flexWrap: "wrap",
+            }}
+          >
             {["Nitro", "Early Supporter", "Hypesquad"].map((badge) => (
               <span
                 key={badge}
@@ -311,11 +425,11 @@ export default function Home() {
                   fontSize: "10.5px",
                   padding: "3px 11px",
                   borderRadius: "20px",
-                  background: "rgba(88,101,242,0.12)",
-                  border: "1px solid rgba(88,101,242,0.28)",
+                  background: "rgba(88,101,242,0.1)",
+                  border: "1px solid rgba(88,101,242,0.22)",
                   color: "#8fa3ff",
                   fontWeight: "600",
-                  letterSpacing: "0.25px",
+                  letterSpacing: "0.2px",
                 }}
               >
                 {badge}
@@ -325,90 +439,8 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ── MUSIC SECTION ── */}
-      <div
-        style={{
-          position: "relative",
-          zIndex: 10,
-          width: "100%",
-          padding: "0 20px 28px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "560px",
-            margin: "0 auto",
-          }}
-        >
-          {/* Song selector tabs */}
-          <div
-            style={{
-              display: "flex",
-              gap: "6px",
-              marginBottom: "10px",
-              background: "rgba(0,0,0,0.6)",
-              border: "1px solid rgba(255,255,255,0.07)",
-              borderRadius: "12px",
-              padding: "6px",
-              backdropFilter: "blur(10px)",
-            }}
-          >
-            {SONGS.map((s, i) => (
-              <button
-                key={s.id}
-                onClick={() => setActiveSong(i)}
-                style={{
-                  flex: 1,
-                  padding: "8px 6px",
-                  borderRadius: "8px",
-                  border: "none",
-                  cursor: "pointer",
-                  fontSize: "11.5px",
-                  fontWeight: "600",
-                  transition: "all 0.2s ease",
-                  background: i === activeSong ? "rgba(88,101,242,0.25)" : "transparent",
-                  color: i === activeSong ? "#c9ccff" : "rgba(255,255,255,0.35)",
-                  borderBottom: i === activeSong ? "2px solid #5865F2" : "2px solid transparent",
-                  lineHeight: "1.3",
-                  letterSpacing: "0.1px",
-                }}
-              >
-                <div style={{ fontSize: "11px", marginBottom: "1px" }}>{s.title}</div>
-                <div
-                  style={{
-                    fontSize: "10px",
-                    color: i === activeSong ? "rgba(180,185,255,0.7)" : "rgba(255,255,255,0.2)",
-                    fontWeight: "400",
-                  }}
-                >
-                  {s.artist}
-                </div>
-              </button>
-            ))}
-          </div>
-
-          {/* Spotify Embed */}
-          <div
-            style={{
-              borderRadius: "14px",
-              overflow: "hidden",
-              border: "1px solid rgba(88,101,242,0.18)",
-              boxShadow: "0 8px 40px rgba(0,0,0,0.6), 0 0 30px rgba(88,101,242,0.07)",
-            }}
-          >
-            <iframe
-              key={song.spotifyId}
-              src={`https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`}
-              width="100%"
-              height="152"
-              frameBorder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              style={{ display: "block", background: "#000" }}
-            />
-          </div>
-        </div>
-      </div>
+      {/* ── CORNER MUSIC PLAYER ── */}
+      <CornerPlayer />
     </div>
   );
 }
