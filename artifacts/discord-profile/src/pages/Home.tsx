@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const AVATAR_URL =
   "https://media.discordapp.net/attachments/1481491303920566436/1485474722304229557/IMG_2420.jpg?ex=69c745a4&is=69c5f424&hm=0e5bb19e88706bb3f4b7cf749801db9865843956678e36811c614b1315b0025d&=&format=webp&width=578&height=605";
@@ -74,23 +74,74 @@ function Snow() {
   return <canvas ref={canvasRef} style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }} />;
 }
 
-function HiddenPlayer() {
+function MusicPlayer() {
+  const [active, setActive] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    const handleFirst = () => {
+      setActive(true);
+      setDismissed(true);
+    };
+    window.addEventListener("click", handleFirst, { once: true });
+    window.addEventListener("touchstart", handleFirst, { once: true });
+    return () => {
+      window.removeEventListener("click", handleFirst);
+      window.removeEventListener("touchstart", handleFirst);
+    };
+  }, []);
+
   return (
-    <iframe
-      src={`https://open.spotify.com/embed/playlist/${PLAYLIST_ID}?utm_source=generator&theme=0&autoplay=1`}
-      width="1"
-      height="1"
-      frameBorder="0"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      style={{
-        position: "fixed",
-        bottom: 0,
-        right: 0,
-        opacity: 0,
-        pointerEvents: "none",
-        border: "none",
-      }}
-    />
+    <>
+      {/* Hidden Spotify iframe — only sets autoplay after user interacts */}
+      <iframe
+        src={
+          active
+            ? `https://open.spotify.com/embed/playlist/${PLAYLIST_ID}?utm_source=generator&theme=0&autoplay=1`
+            : undefined
+        }
+        width="1"
+        height="1"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        style={{
+          position: "fixed",
+          bottom: 0,
+          right: 0,
+          opacity: 0,
+          pointerEvents: "none",
+          border: "none",
+        }}
+      />
+
+      {/* Tap-to-play prompt — disappears after first interaction */}
+      {!dismissed && (
+        <div
+          style={{
+            position: "fixed",
+            bottom: "20px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 100,
+            background: "rgba(10,10,10,0.85)",
+            border: "1px solid rgba(88,101,242,0.25)",
+            borderRadius: "20px",
+            padding: "6px 14px",
+            display: "flex",
+            alignItems: "center",
+            gap: "7px",
+            backdropFilter: "blur(8px)",
+            pointerEvents: "none",
+            animation: "music-fade 0.6s ease",
+          }}
+        >
+          <span style={{ fontSize: "13px" }}>♪</span>
+          <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", fontWeight: "500", letterSpacing: "0.3px" }}>
+            tap anywhere to play music
+          </span>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -252,8 +303,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Hidden autoplay player — no visible UI */}
-      <HiddenPlayer />
+      <MusicPlayer />
     </div>
   );
 }
