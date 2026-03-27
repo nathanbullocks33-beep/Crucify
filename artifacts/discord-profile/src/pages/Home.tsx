@@ -109,17 +109,7 @@ export default function Home() {
       <Snow />
 
       {/* ── NAV BAR ── */}
-      <nav
-        style={{
-          position: "relative",
-          zIndex: 10,
-          display: "flex",
-          justifyContent: "center",
-          gap: "8px",
-          padding: "20px 24px 12px",
-          flexWrap: "wrap",
-        }}
-      >
+      <nav className="nav-bar">
         {NAV_BUTTONS.map((btn) => (
           <a
             key={btn.label}
@@ -174,31 +164,9 @@ export default function Home() {
           padding: "20px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            background: "#080808",
-            border: "1px solid rgba(255,255,255,0.07)",
-            borderRadius: "14px",
-            overflow: "hidden",
-            width: "100%",
-            maxWidth: "480px",
-            boxShadow: "0 8px 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(88,101,242,0.08)",
-          }}
-        >
+        <div className="profile-card">
           {/* Avatar panel */}
-          <div
-            style={{
-              padding: "24px 20px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-              background: "rgba(88,101,242,0.04)",
-              borderRight: "1px solid rgba(255,255,255,0.05)",
-            }}
-          >
+          <div className="profile-avatar-panel">
             <div style={{ position: "relative" }}>
               <div
                 style={{
@@ -243,23 +211,10 @@ export default function Home() {
           </div>
 
           {/* Info panel */}
-          <div
-            style={{
-              flex: 1,
-              padding: "18px 20px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "6px",
-              minWidth: 0,
-            }}
-          >
+          <div className="profile-info-panel">
             <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-              <span style={{ fontSize: "17px", fontWeight: "800", color: "#fff", letterSpacing: "-0.3px" }}>
-                Crucify
-              </span>
-              <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.28)", fontStyle: "italic" }}>
-                slaughterbrokeniggas
-              </span>
+              <span className="profile-name">Crucify</span>
+              <span className="profile-tag">slaughterbrokeniggas</span>
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
