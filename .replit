@@ -35,8 +35,8 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "PORT=22684 BASE_PATH=/ pnpm --filter @workspace/discord-profile run dev"
-waitForPort = 22684
+args = "PORT=5173 BASE_PATH=/ pnpm --filter @workspace/discord-profile run dev"
+waitForPort = 5173
 
 [agent]
 stack = "PNPM_WORKSPACE"
